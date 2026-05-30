@@ -1,5 +1,122 @@
 # Movie Project
 
+[https://github.com/kakrona98765/Movie-Project.git](https://github.com/kakrona98765/Movie-Project.git)
+
+## Project Overview
+
+Movie Project is a mobile application built with Expo and React Native that lets users discover, search, and save movies. It integrates with The Movie Database (TMDb) API to fetch movie lists, details, cast, and reviews. The app supports user authentication flows, persistent watchlists, and polished navigation using React Navigation.
+
+## Key Features
+
+- Search for movies (live search with results).
+- Browse movies by category: Now Playing, Upcoming, Top Rated, Popular.
+- View movie details, cast, and reviews.
+- Save/remove movies to a per-user watchlist (stored locally with AsyncStorage).
+- Authentication helpers (register, login, logout, profile update, password reset).
+- Smooth navigation with a bottom tab bar and stack navigation for details.
+- Reusable UI components and a theme system for consistent styling.
+
+## Tech Stack
+
+- Framework: Expo (React Native)
+- Language: TypeScript
+- Navigation: React Navigation (bottom-tabs, native-stack)
+- Data fetching: fetch API (tmdb integration) and AsyncStorage for persistence
+- Libraries: @expo/vector-icons, @react-native-async-storage/async-storage, jwt-decode
+- Build tooling: Expo CLI
+
+Refer to `package.json` for full dependency details.
+
+## Installation & Setup
+
+1. Clone the repository:
+
+   git clone https://github.com/kakrona98765/Movie-Project.git
+   cd Movie-Project
+
+2. Install dependencies:
+
+   npm install
+
+   or
+
+   yarn install
+
+3. Start the app with Expo:
+
+   npm run start
+
+   or
+
+   expo start
+
+4. Open on a simulator or a physical device using the Expo app.
+
+Notes:
+- The TMDb API key is currently defined in `src/api/tmdb.ts`. Replace it with your own key if needed.
+- The project uses local storage (AsyncStorage) for session tokens and the watchlist; ensure device/emulator storage is available.
+
+## Folder Structure
+
+- `App.tsx` — App entry; sets up the SafeArea provider and navigation.
+- `src/navigation/` — Navigation setup (main stack and tab navigator).
+- `src/screens/` — Screen components (Home, Search, MovieDetails, Profile, Auth screens, Watchlist, etc.).
+- `src/api/` — API wrappers and auth helpers (`tmdb.ts`, `auth.ts`, `config.ts`).
+- `src/components/` — Reusable UI components (e.g., `MainButton`).
+- `src/theme/` — Color palette and theming constants.
+- `assets/` — Images and static assets.
+
+## Technical Details
+
+Data fetching
+- All TMDb requests are centralized in `src/api/tmdb.ts`. Important exported helpers:
+  - `getMoviesByCategory(category, page)` — fetches paginated lists (now_playing, upcoming, top_rated, popular).
+  - `getMovieDetails(movieId)` — fetches full movie details.
+  - `getMovieCredits(movieId)` — fetches cast/crew information.
+  - `getMovieReviews(movieId)` — fetches reviews for a movie.
+  - `searchMovies(query)` — performs movie search.
+
+State management
+- Screens use local React state (`useState`, `useEffect`) for UI state and lifecycle. Examples:
+  - `HomeScreen` uses pagination state (`page`), loading flags, and `FlatList` to render paged movie grids.
+  - `SearchScreen` performs live search on text change and shows results in a `FlatList`.
+  - `MovieDetailsScreen` uses `Promise.all` to fetch details, credits, and reviews concurrently for faster load times.
+
+Persistence & auth
+- `src/api/auth.ts` encapsulates authentication flows and session persistence using `AsyncStorage`:
+  - Stores `TOKEN_KEY` and `USER_KEY` locally using `AsyncStorage.multiSet`/`multiGet`.
+  - Exposes `register`, `login`, `logout`, `getCurrentUser`, `validateStoredSession`, `updateProfile`, and `uploadProfilePhoto` helpers.
+  - `normalizeUser()` converts backend responses to a consistent frontend `AppUser` shape.
+
+Watchlist behavior
+- Watchlist is saved per-user using a storage key pattern: `watchlist_{userId}`. Users must be logged in to save movies; the UI prompts for login when necessary.
+
+Navigation
+- The app uses a bottom tab navigator (`src/navigation/TabNavigator.tsx`) with tabs: Home, Search, Watchlist, Profile. Movie details are pushed via stack navigation from multiple entry points.
+
+Styling & components
+- Centralized color tokens are in `src/theme/colors.ts`. Reusable controls (e.g., `MainButton`) ensure consistent look-and-feel.
+
+## Contribution Guidelines
+
+Contributions are welcome. To contribute:
+
+1. Fork the repository and create a feature branch.
+2. Make changes and ensure they are small, focused, and well-tested on device/emulator.
+3. Open a pull request with a clear description of the feature or fix.
+
+Please open issues for bugs or feature requests first so we can discuss scope and design.
+
+---
+
+If you'd like, I can:
+- Add a code-of-conduct and a CONTRIBUTING.md template.
+- Extract the TMDb key to an `.env` and show how to load it safely.
+- Generate a short getting-started screencast or GIF.
+
+Created: `README.md`
+# Movie Project
+
 This is a React Native movie app for the final project. The UI uses a red movie theme, and the app uses two APIs:
 
 - Teacher authentication API for register, login, verify email, forgot password, profile, logout, and change password.
@@ -467,18 +584,37 @@ Logout: token needed
 
 ## How To Run
 
-Open PowerShell:
+1. **Install dependencies:**
 
-```powershell
-cd "D:\Term3 IT STEP\REACT NATIVE\Movie Project"
-npx expo start --web --port 8083
-```
+   ```powershell
+   npm install
+   ```
 
-If you want to check TypeScript:
+2. **Start the development server:**
 
-```powershell
-npx tsc --noEmit
-```
+   ```powershell
+   npx expo start
+   ```
+
+   Or to run on the web:
+
+   ```powershell
+   npx expo start --web
+   ```
+
+3. **TypeScript validation (optional):**
+
+   To check for TypeScript errors:
+
+   ```powershell
+   npx tsc --noEmit
+   ```
+
+4. **Open the app:**
+
+   - Scan the QR code with Expo Go app (iOS/Android)
+   - Or press `w` to open in a web browser
+   - Or press `i` for iOS simulator / `a` for Android emulator (requires setup)
 
 ## Testing Notes
 
